@@ -3,10 +3,10 @@ To date, we have been using OpenCV 2.4.13's version of the General Hough Transfo
 First of all, what is the General Hough Transform? It helps to look at descriptions for the Hough Line/Circle transform to understand what a Hough Transform is. 
 
 [Hough Circle](http://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_circle/hough_circle.html)
+
 [Hough Line](http://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html)
 
-And if you really want to know how the General Hough Transform works on a detailed level, I recommend you read this [paper] 
-(http://www.eng.tau.ac.il/~cvapps/Supplement/%5B%201981%20%5D%20Generalizing%20the%20Hough%20Transform%20to%20Detect%20Arbitrary%20Shapes.pdf).
+And if you really want to know how the General Hough Transform works on a detailed level, I recommend you read this [paper] (http://www.eng.tau.ac.il/~cvapps/Supplement/%5B%201981%20%5%20Generalizing%20the%20Hough%20Transform%20to%20Detect%20Arbitrary%20Shapes.pdf).
 
 Now for the interface that OpenCV gives you (i.e. the part of this documentation is only necessary because OpenCV mysteriously did not write documentation for the 2.4 version of their GHT).
 
