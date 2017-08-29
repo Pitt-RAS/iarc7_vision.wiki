@@ -6,13 +6,14 @@ First of all, what is the General Hough Transform? It helps to look at descripti
 
 [Hough Line](http://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html)
 
-And if you really want to know how the General Hough Transform works on a detailed level, I recommend you read this [paper] (http://www.eng.tau.ac.il/~cvapps/Supplement/%5B%201981%20%5%20Generalizing%20the%20Hough%20Transform%20to%20Detect%20Arbitrary%20Shapes.pdf).
+And if you really want to know how the General Hough Transform works on a detailed level, I recommend you read this [paper](http://www.eng.tau.ac.il/~cvapps/Supplement/%5B%201981%20%5%20Generalizing%20the%20Hough%20Transform%20to%20Detect%20Arbitrary%20Shapes.pdf).
 
 Now for the interface that OpenCV gives you (i.e. the part of this documentation is only necessary because OpenCV mysteriously did not write documentation for the 2.4 version of their GHT).
 
-All of this was figured out by reading the source code at https://github.com/opencv/opencv/blob/2.4/modules/imgproc/src/generalized_hough.cpp
+All of this was figured out by reading the source code at [generalized_hough.cpp](https://github.com/opencv/opencv/blob/2.4/modules/imgproc/src/generalized_hough.cpp)
 
-You instantiate a pointer to a GeneralizedHough class by writing "Ptr< GeneralizedHough > variable_name = cv::GeneralizedHough::create(config_options);"
+You instantiate a pointer to a GeneralizedHough class by writing:
+Ptr< GeneralizedHough > variable_name = cv::GeneralizedHough::create(config_options);
 
 config_options can be any combination of 3 flags or'ed together. We use "GHT_POSITION | GHT_ROTATION" because it has gotten us the best results. You can add GHT_SCALE, which is supposed to add the capability of detecting smaller or larger versions of your template, but adding that has never worked in practice for some reason. Plus, we can scale the images manually anyway.
 
