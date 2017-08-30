@@ -8,6 +8,8 @@ First of all, what is the General Hough Transform? It helps to look at descripti
 
 And if you really want to know how the General Hough Transform works on a detailed level, I recommend you read this [paper](http://www.eng.tau.ac.il/~cvapps/Supplement/%5B%201981%20%5%20Generalizing%20the%20Hough%20Transform%20to%20Detect%20Arbitrary%20Shapes.pdf).
 
+But in short, it is an algorithm that allows you to search an image for a template that you define (much in the same way that Hough Circles looks for circles and Hough Lines looks for lines).
+
 Now for the interface that OpenCV gives you (i.e. the part of this documentation is only necessary because OpenCV mysteriously did not write documentation for the 2.4 version of their GHT).
 
 All of this was figured out by reading the source code at [generalized_hough.cpp](https://github.com/opencv/opencv/blob/2.4/modules/imgproc/src/generalized_hough.cpp)
