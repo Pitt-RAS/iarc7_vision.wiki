@@ -10,6 +10,8 @@ And if you really want to know how the General Hough Transform works on a detail
 
 But in short, it is an algorithm that allows you to search an image for a template that you define (much in the same way that Hough Circles looks for circles and Hough Lines looks for lines).
 
+So for instance, in our application, we want to detect roombas. So we give OpenCV's implementation a template of the top plate of a roomba and tell the GHT (General Hough Transform) to look for those.
+
 Now for the interface that OpenCV gives you (i.e. the part of this documentation that is only necessary because OpenCV mysteriously did not write documentation for the 2.4 version of their GHT).
 
 Most of this was figured out by reading the source code at [generalized_hough.cpp](https://github.com/opencv/opencv/blob/2.4/modules/imgproc/src/generalized_hough.cpp)
