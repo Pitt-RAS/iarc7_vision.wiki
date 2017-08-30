@@ -12,7 +12,7 @@ But in short, it is an algorithm that allows you to search an image for a templa
 
 Now for the interface that OpenCV gives you (i.e. the part of this documentation is only necessary because OpenCV mysteriously did not write documentation for the 2.4 version of their GHT).
 
-All of this was figured out by reading the source code at [generalized_hough.cpp](https://github.com/opencv/opencv/blob/2.4/modules/imgproc/src/generalized_hough.cpp)
+Most of this was figured out by reading the source code at [generalized_hough.cpp](https://github.com/opencv/opencv/blob/2.4/modules/imgproc/src/generalized_hough.cpp)
 
 You instantiate a pointer to a GeneralizedHough class by writing:
 
