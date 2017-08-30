@@ -46,7 +46,9 @@ For example, if you go to line 61 at [RoombaGHT.cpp](https://github.com/Pitt-RAS
     ght->detect(hsv_channels[1], position, votes, camera_canny_threshold);
 
 position[0][0] holds the x coordinate of the first object it sees
+
 position[0][1] holds the y coordinate of the first object it sees
+
 And position[0][2] holds the angle of the first object relative to the template.
 
 Votes just holds the number of votes for each object it detects, which you can think of as the number of common features between the template and the detected object. Obviously, the higher the number of votes, the more you can be certain that the GHT has actually found a roomba.
