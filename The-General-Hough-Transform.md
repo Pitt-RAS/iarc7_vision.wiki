@@ -18,7 +18,7 @@ You instantiate a pointer to a GeneralizedHough class by writing:
 
 Ptr< GeneralizedHough > variable_name = cv::GeneralizedHough::create(config_options);
 
-config_options can be any combination of 3 flags or'ed together. We use "GHT_POSITION | GHT_ROTATION" because it has gotten us the best results. You can add GHT_SCALE, which is supposed to add the capability of detecting smaller or larger versions of your template, but adding that has never worked in practice for some reason. Plus, we can scale the images manually anyway.
+config_options can be any combination of 3 flags or'ed together. We use "GHT_POSITION | GHT_ROTATION" because it has gotten us the best results. Position is required and is the minimal implementation of the GHT - it searches the image for objects that match the template you define and outputs their positions. Adding the rotation flag allows you to to look for rotated versions of the same template. This is critical for our application, since we want to be able to tell which way the roomba is heading. You can add GHT_SCALE, which is supposed to add the capability of detecting smaller or larger versions of your template, but adding that has never worked in practice for some reason. Plus, we can scale the images manually anyway.
 
 You then use the set method to configure the general hough transform. For example:
 
@@ -45,8 +45,10 @@ ght->detect(hsv_channels[1], position, votes, camera_canny_threshold);
 
 position[0][0] holds the x coordinate of the first object it sees
 position[0][1] holds the y coordinate of the first object it sees
-And position[0][2] holds the angle of the object relative to the template.
+And position[0][2] holds the angle of the first object relative to the template.
 
 Votes just holds the number of votes for each object it detects, which you can think of as the number of common features between the template and the detected object. Obviously, the higher the number of votes, the more you can be certain that the GHT has actually found a roomba.
+
+For a better explanation of votes, you can go to page 8 of this [pdf.](https://www.cc.gatech.edu/~afb/classes/CS4495-Fall2014/slides/CS4495-Hough.pdf)
 
 
