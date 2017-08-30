@@ -16,20 +16,22 @@ All of this was figured out by reading the source code at [generalized_hough.cpp
 
 You instantiate a pointer to a GeneralizedHough class by writing:
 
-Ptr< GeneralizedHough > variable_name = cv::GeneralizedHough::create(config_options);
+    Ptr< GeneralizedHough > variable_name = cv::GeneralizedHough::create(config_options);
+
+Please note that variable_name can be any name that you want, but for the next few examples, we will be pretending that this variable name is "general_hough".
 
 config_options can be any combination of 3 flags or'ed together. We use "GHT_POSITION | GHT_ROTATION" because it has gotten us the best results. Position is required and is the minimal implementation of the GHT - it searches the image for objects that match the template you define and outputs their positions. Adding the rotation flag allows you to to look for rotated versions of the same template. This is critical for our application, since we want to be able to tell which way the roomba is heading. You can add GHT_SCALE, which is supposed to add the capability of detecting smaller or larger versions of your template, but adding that has never worked in practice for some reason. Plus, we can scale the images manually anyway.
 
 You then use the set method to configure the general hough transform. For example:
 
-generalHough->set("levels", 100);
+    generalHough->set("levels", 100);
 
 For a list of all of the configurations you have available to you, you can look at line 31 at [generalized_hough.cpp](https://github.com/smart-make/opencv/blob/master/samples/gpu/generalized_hough.cpp). 
 Note that not all of the configuration options will be available to you in certain modes. 
 
 Obviously, you need to give the GHT a template.
 
-generalHough->setTemplate(roomba_template, 100); 
+    generalHough->setTemplate(roomba_template, 100); 
 
 setTemplate only accepts grayscale images. This is why the [image](https://github.com/Pitt-RAS/iarc7_vision/blob/full-roomba-estimation/src/roomba_template.png) we use as a template is in grayscale.
 
@@ -41,7 +43,7 @@ Finally, you use the detect method to receive an array of positions (which you g
 
 For example, if you go to line 61 at [RoombaGHT.cpp](https://github.com/Pitt-RAS/iarc7_vision/blob/full-roomba-estimation/src/RoombaGHT.cpp), you will see:
 
-ght->detect(hsv_channels[1], position, votes, camera_canny_threshold);
+    ght->detect(hsv_channels[1], position, votes, camera_canny_threshold);
 
 position[0][0] holds the x coordinate of the first object it sees
 position[0][1] holds the y coordinate of the first object it sees
